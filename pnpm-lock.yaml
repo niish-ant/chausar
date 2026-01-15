@@ -108,6 +108,9 @@ importers:
       '@colyseus/schema':
         specifier: ^3.0.76
         version: 3.0.76
+      colyseus:
+        specifier: ^0.15.0
+        version: 0.15.57(@colyseus/schema@3.0.76)(express@4.22.1)
       react:
         specifier: ^19.2.0
         version: 19.2.0
