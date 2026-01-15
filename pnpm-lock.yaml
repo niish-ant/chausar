@@ -62,7 +62,7 @@ importers:
         version: link:../../packages/game-core
       colyseus:
         specifier: ^0.15.0
-        version: 0.15.57(@colyseus/schema@2.0.37)(express@4.22.1)
+        version: 0.15.57(@colyseus/schema@3.0.76)(express@4.22.1)
       express:
         specifier: ^4.18.2
         version: 4.22.1
@@ -105,6 +105,9 @@ importers:
 
   packages/game-core:
     dependencies:
+      '@colyseus/schema':
+        specifier: ^3.0.76
+        version: 3.0.76
       react:
         specifier: ^19.2.0
         version: 19.2.0
@@ -160,8 +163,8 @@ packages:
   '@colyseus/redis-presence@0.15.6':
     resolution: {integrity: sha512-hz/3/BWHo9j76oxEFLphhbom0qDjwZ9uM++/JFxYL3qlkwPqqth1lG6NI+O20JqIxnj57J0zNbsBPRjFzRSXQw==}
 
-  '@colyseus/schema@2.0.37':
-    resolution: {integrity: sha512-+WXEux9DMSaTz9hZKabl6LBuzsxzt9EvOwhXJ/G4rPCaaVkJ+iLxRsq8VbL2ZCx18E/uQH6nLaNIQVqH9wEt8w==}
+  '@colyseus/schema@3.0.76':
+    resolution: {integrity: sha512-i+ceBZyhB7lTn5+BoG/xxYfzW4dKKyLOywsGKVgXHe9fD905AS/Lk180jd1bICEJhebGeiRXEQ2YUPl/xwFg2g==}
     hasBin: true
 
   '@colyseus/ws-transport@0.15.3':
@@ -1910,9 +1913,9 @@ packages:
 
 snapshots:
 
-  '@colyseus/auth@0.15.12(@colyseus/core@0.15.57(@colyseus/schema@2.0.37))(express@4.22.1)':
+  '@colyseus/auth@0.15.12(@colyseus/core@0.15.57(@colyseus/schema@3.0.76))(express@4.22.1)':
     dependencies:
-      '@colyseus/core': 0.15.57(@colyseus/schema@2.0.37)
+      '@colyseus/core': 0.15.57(@colyseus/schema@3.0.76)
       '@types/jsonwebtoken': 9.0.10
       connect-redis: 7.1.1(express-session@1.18.2)
       express: 4.22.1
@@ -1923,10 +1926,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@colyseus/core@0.15.57(@colyseus/schema@2.0.37)':
+  '@colyseus/core@0.15.57(@colyseus/schema@3.0.76)':
     dependencies:
       '@colyseus/greeting-banner': 2.0.6
-      '@colyseus/schema': 2.0.37
+      '@colyseus/schema': 3.0.76
       '@gamestdio/timer': 1.4.2
       debug: 4.4.3
       msgpackr: 1.11.8
@@ -1939,9 +1942,9 @@ snapshots:
 
   '@colyseus/greeting-banner@2.0.6': {}
 
-  '@colyseus/redis-driver@0.15.6(@colyseus/schema@2.0.37)':
+  '@colyseus/redis-driver@0.15.6(@colyseus/schema@3.0.76)':
     dependencies:
-      '@colyseus/core': 0.15.57(@colyseus/schema@2.0.37)
+      '@colyseus/core': 0.15.57(@colyseus/schema@3.0.76)
       ioredis: 5.9.1
     transitivePeerDependencies:
       - '@colyseus/schema'
@@ -1949,9 +1952,9 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@colyseus/redis-presence@0.15.6(@colyseus/schema@2.0.37)':
+  '@colyseus/redis-presence@0.15.6(@colyseus/schema@3.0.76)':
     dependencies:
-      '@colyseus/core': 0.15.57(@colyseus/schema@2.0.37)
+      '@colyseus/core': 0.15.57(@colyseus/schema@3.0.76)
       ioredis: 5.9.1
     transitivePeerDependencies:
       - '@colyseus/schema'
@@ -1959,12 +1962,12 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@colyseus/schema@2.0.37': {}
+  '@colyseus/schema@3.0.76': {}
 
-  '@colyseus/ws-transport@0.15.3(@colyseus/core@0.15.57(@colyseus/schema@2.0.37))(@colyseus/schema@2.0.37)':
+  '@colyseus/ws-transport@0.15.3(@colyseus/core@0.15.57(@colyseus/schema@3.0.76))(@colyseus/schema@3.0.76)':
     dependencies:
-      '@colyseus/core': 0.15.57(@colyseus/schema@2.0.37)
-      '@colyseus/schema': 2.0.37
+      '@colyseus/core': 0.15.57(@colyseus/schema@3.0.76)
+      '@colyseus/schema': 3.0.76
       '@types/ws': 7.4.7
       ws: 8.19.0
     transitivePeerDependencies:
@@ -2497,14 +2500,14 @@ snapshots:
 
   color-name@1.1.4: {}
 
-  colyseus@0.15.57(@colyseus/schema@2.0.37)(express@4.22.1):
+  colyseus@0.15.57(@colyseus/schema@3.0.76)(express@4.22.1):
     dependencies:
-      '@colyseus/auth': 0.15.12(@colyseus/core@0.15.57(@colyseus/schema@2.0.37))(express@4.22.1)
-      '@colyseus/core': 0.15.57(@colyseus/schema@2.0.37)
-      '@colyseus/redis-driver': 0.15.6(@colyseus/schema@2.0.37)
-      '@colyseus/redis-presence': 0.15.6(@colyseus/schema@2.0.37)
-      '@colyseus/schema': 2.0.37
-      '@colyseus/ws-transport': 0.15.3(@colyseus/core@0.15.57(@colyseus/schema@2.0.37))(@colyseus/schema@2.0.37)
+      '@colyseus/auth': 0.15.12(@colyseus/core@0.15.57(@colyseus/schema@3.0.76))(express@4.22.1)
+      '@colyseus/core': 0.15.57(@colyseus/schema@3.0.76)
+      '@colyseus/redis-driver': 0.15.6(@colyseus/schema@3.0.76)
+      '@colyseus/redis-presence': 0.15.6(@colyseus/schema@3.0.76)
+      '@colyseus/schema': 3.0.76
+      '@colyseus/ws-transport': 0.15.3(@colyseus/core@0.15.57(@colyseus/schema@3.0.76))(@colyseus/schema@3.0.76)
     transitivePeerDependencies:
       - bufferutil
       - express
