@@ -1,5 +1,5 @@
-import {Card} from "./GameState";
-import {ArraySchema} from "@colyseus/schema";
+import {Card, Player} from "./GameState";
+import {ArraySchema, MapSchema} from "@colyseus/schema";
 
 const SUITS = ['hearts', 'diamonds', 'clubs', 'spades'] as const;
 const CARD_MAP = [
@@ -42,5 +42,29 @@ export function shuffle(deck: Card[] | ArraySchema<Card>) {
     for (let i = deck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [deck[i], deck[j]] = [deck[j]!, deck[i]!];
+    }
+}
+
+/**
+ * Deals a specific number of cards to each player starting from a specific index.
+ */
+export function dealCardsPartial(
+    deck: ArraySchema<Card>,
+    players: MapSchema<Player>,
+    countPerPlayer: number,
+    startIndex: number
+) {
+    const playerIds = Array.from(players.keys());
+    const playerCount = playerIds.length;
+
+    for(let i = 0; i < playerCount; i++) {
+        const targetIndex = (startIndex + i) % playerCount;
+        const player = players.get(playerIds[targetIndex]!);
+
+        if(player) {
+            for(let j = 0; j < countPerPlayer; j++) {
+                player.hand.push(deck.pop()!);
+            }
+        }
     }
 }
