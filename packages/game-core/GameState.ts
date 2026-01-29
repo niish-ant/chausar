@@ -8,7 +8,7 @@ export class Card extends Schema {
 
 export class Player extends Schema {
     @type("string") sessionId: string = "";
-    @type([ Card ]) hand = new ArraySchema<Card>(); // The player's private cards
+    @view() @type([ Card ]) hand = new ArraySchema<Card>(); // The player's private cards
     @type("boolean") isTurn: boolean = false;
     @type("boolean") isDealer: boolean = false;
     @type("boolean") isTrumpCaller: boolean = false;
@@ -23,7 +23,6 @@ export class GameState extends Schema {
     @type("string") currentStage: "waiting" | "trump_selection" | "dealing_rest" | "playing" = "waiting";
 
     // trump related state
-    @view()
-    @type("string") trumpSuit: string = "";
+    @view() @type("string") trumpSuit: string = "";
     @type("boolean") isTrumpRevealed: boolean = false;
 }

@@ -1,20 +1,18 @@
-import { Room, Server } from "colyseus";
-import { createServer } from "http";
+import {Server, WebSocketTransport} from "colyseus";
+import {createServer} from "http";
 import express from "express";
-import { Card } from "@repo/game-core";
+import {ChausarRoom} from "./ChausarRoom";
 
 const app = express();
+const server = createServer(app);
 const gameServer = new Server({
-    server: createServer(app),
+    transport: new WebSocketTransport({
+        server,
+    })
 });
 
-// Define a simple room
-gameServer.define("card_room", class extends Room {
-    onCreate() {
-        console.log("Room created!");
-        const initialCard: Card = { suit: 'hearts', rank: 1 }; // Using our shared type
-    }
-});
+// Define chausar room
+gameServer.define("chausar_room", ChausarRoom);
 
 gameServer.listen(2567);
 console.log("Listening on ws://localhost:2567");

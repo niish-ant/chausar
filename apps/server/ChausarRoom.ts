@@ -1,11 +1,14 @@
 import {Room, Client} from "colyseus";
 import {dealCardsPartial, GameState, generateDeck, Player, shuffle} from "@repo/game-core";
+import {StateView} from "@colyseus/schema";
 
 export class ChausarRoom extends Room<GameState>{
 
+    maxClients = 4;
+
     onCreate(options: any) {
         console.log("Room created!");
-        this.setState(new GameState());
+        this.state = new GameState();
 
         // Handle the Trump Selection Message
         this.onMessage("selectTrump", (client, message) => {
@@ -24,6 +27,10 @@ export class ChausarRoom extends Room<GameState>{
         const player = new Player();
         player.sessionId = client.sessionId;
         this.state.players.set(client.sessionId, player);
+
+        client.view = new StateView();
+        client.view.add(this.state);
+        client.view.add(player.hand);
 
         if(this.state.players.size === 4) {
             this.initMatch();
