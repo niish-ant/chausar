@@ -1,7 +1,8 @@
-import {Server, WebSocketTransport} from "colyseus";
+import {Server } from "colyseus";
 import {createServer} from "http";
 import express from "express";
 import {ChausarRoom} from "./ChausarRoom";
+import {WebSocketTransport} from "@colyseus/ws-transport";
 
 const app = express();
 const server = createServer(app);

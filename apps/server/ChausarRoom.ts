@@ -32,7 +32,7 @@ export class ChausarRoom extends Room<GameState>{
         client.view.add(this.state);
         client.view.add(player.hand);
 
-        if(this.state.players.size === 4) {
+        if(this.state.players.size === this.maxClients) {
             this.initMatch();
         }
     }
