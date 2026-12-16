@@ -1,4 +1,4 @@
-import {Card, Player} from "./GameState";
+import {Card, Player} from "./GameState.js";
 import {ArraySchema, MapSchema} from "@colyseus/schema";
 
 const SUITS = ['hearts', 'diamonds', 'clubs', 'spades'] as const;
@@ -54,17 +54,21 @@ export function dealCardsPartial(
     countPerPlayer: number,
     startIndex: number
 ) {
-    const playerIds = Array.from(players.keys());
-    const playerCount = playerIds.length;
+    const orderedPlayers = Array.from(players.values()).sort((a, b) => a.seatIndex - b.seatIndex);
+    const playerCount = orderedPlayers.length;
 
     for(let i = 0; i < playerCount; i++) {
         const targetIndex = (startIndex + i) % playerCount;
-        const player = players.get(playerIds[targetIndex]!);
+        const player = orderedPlayers[targetIndex];
 
         if(player) {
             for(let j = 0; j < countPerPlayer; j++) {
-                player.hand.push(deck.pop()!);
+                const card = deck.pop();
+                if (card) {
+                    player.hand.push(card);
+                }
             }
+            player.cardCount = player.hand.length;
         }
     }
 }
